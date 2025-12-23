@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> start back </title>
+ 
+  <!-- CSS -->
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    overflow-x: hidden;
+    padding: 20px;
+  }
+
+  .container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .year {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    animation: glow 2s infinite alternate;
+  }
+
+  .message {
+    font-size: 18px;
+    line-height: 1.7;
+    opacity: 0.95;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .time-box {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 14px 10px;
+    border-radius: 12px;
+  }
+
+  .time-box span {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+  }
+
+  .time-box small {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #00e6ff;
+    }
+    to {
+      text-shadow: 0 0 25px #00ffcc;
+    }
+  }
+
+  .footer {
+    margin-top: 22px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  /* نجوم متحركة */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 5s infinite;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+  }
+
+  /* شاشات صغيرة جدا */
+  @media (max-width: 360px) {
+    .year {
+      font-size: 36px;
+    }
+
+    .message {
+      font-size: 16px;
+    }
+  }
+</style>
+
+  <link rel="icon" href="pp.webp">
+</head>
+<body>
+
+  <div class="container">
+    <div class="year" id="yearText">2025 ← 2026</div>
+
+    <div class="message">
+      وداعا سنة 2025 بكل ما حملته من دروس
+      <br />
+      واهلا بسنة 2026 ببدايات جديدة وامل اكبر
+    </div>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">0</span>
+        <small>ايام</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">0</span>
+        <small>ساعات</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">0</span>
+        <small>دقائق</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">0</span>
+        <small>ثواني</small>
+      </div>
+    </div>
+
+    <div class="footer">
+      كل عام وانت بخير
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // العد التنازلي حتى 1-1-2026
+    const newYearDate = new Date("January 1, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = newYearDate - now;
+
+      if (distance < 0) {
+        document.getElementById("yearText").innerText = "اهلا 2026";
+        document.querySelector('.countdown').style.display = 'none';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // توليد نجوم عشوائية في الخلفية
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
